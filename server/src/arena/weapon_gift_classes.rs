@@ -222,7 +222,7 @@ pub fn choice_response(choice: Option<WeaponGiftClasses>) -> WeaponGiftClassesRe
 }
 
 /// `GET /…/dev/v1/arena/weapon-gift-classes?userId=` — this account's classes.
-#[get("/blades.bgs.services/api/dev/v1/arena/weapon-gift-classes")]
+#[get("/api/dev/v1/arena/weapon-gift-classes")]
 pub async fn get_weapon_gift_classes_route(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,
@@ -269,7 +269,7 @@ impl SetWeaponGiftClassesRequest {
 
 /// `POST /…/dev/v1/arena/weapon-gift-classes {userId, light, versatile, heavy}`
 /// — scoped to `userId`. 400 when no class is ticked.
-#[post("/blades.bgs.services/api/dev/v1/arena/weapon-gift-classes")]
+#[post("/api/dev/v1/arena/weapon-gift-classes")]
 pub async fn set_weapon_gift_classes_route(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,

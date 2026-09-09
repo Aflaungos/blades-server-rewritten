@@ -273,7 +273,7 @@ pub(crate) async fn apply_arena_alt_ai_mimic(
 /// `POST /…/dev/v1/ai-mimic/arena-alt` — copy one of a player's arena-only
 /// characters into its isolated AI account and list it, or take it off the
 /// roster. Import-token gated, like every website → arena admin call.
-#[post("/blades.bgs.services/api/dev/v1/ai-mimic/arena-alt")]
+#[post("/api/dev/v1/ai-mimic/arena-alt")]
 pub async fn set_arena_alt_ai_mimic(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,

@@ -79,7 +79,7 @@ pub fn area_of(path: &str) -> i32 {
             AREA_ANY | AREA_ARENA
         };
     }
-    let Some(api) = p.strip_prefix("blades.bgs.services/api/") else {
+    let Some(api) = p.strip_prefix("api/") else {
         return 0;
     };
     if api.starts_with("dev/") {
@@ -228,7 +228,7 @@ mod tests {
     use super::*;
 
     const C: &str =
-        "/blades.bgs.services/api/game/v1/public/characters/0b6c2a43-1d1e-4a52-9a43-3c1f0e0c7f11";
+        "/api/game/v1/public/characters/0b6c2a43-1d1e-4a52-9a43-3c1f0e0c7f11";
 
     fn ch(tail: &str) -> String {
         format!("{C}/{tail}")
@@ -242,8 +242,8 @@ mod tests {
             "/in.appcenter.ms/logs",
             "/abc.api.swrve.com/1/batch",
             "/arena/debug/inject",
-            "/blades.bgs.services/api/dev/v1/test-characters",
-            "/blades.bgs.services/api/dev/v1/characters/x/name",
+            "/api/dev/v1/test-characters",
+            "/api/dev/v1/characters/x/name",
         ] {
             assert_eq!(area_of(p), 0, "{p}");
         }
@@ -252,11 +252,11 @@ mod tests {
     #[test]
     fn loads_count_as_a_game_request_only() {
         for p in [
-            "/blades.bgs.services/api/game/v1/public/sync".to_string(),
-            "/blades.bgs.services/api/game/v1/public/characters".to_string(),
-            "/blades.bgs.services/api/game/v1/public/catalogoverrides/globalshop".to_string(),
-            "/blades.bgs.services/api/analytics/v1/public/events".to_string(),
-            "/blades.bgs.services/api/game/v1/public/character/0b6c2a43-1d1e-4a52-9a43-3c1f0e0c7f11/inventories/current".to_string(),
+            "/api/game/v1/public/sync".to_string(),
+            "/api/game/v1/public/characters".to_string(),
+            "/api/game/v1/public/catalogoverrides/globalshop".to_string(),
+            "/api/analytics/v1/public/events".to_string(),
+            "/api/game/v1/public/character/0b6c2a43-1d1e-4a52-9a43-3c1f0e0c7f11/inventories/current".to_string(),
             C.to_string(),
             ch("quests"),
             ch("dungeons"),
@@ -279,15 +279,15 @@ mod tests {
     fn real_routes_map_to_their_area() {
         let arena = AREA_ANY | AREA_ARENA;
         assert_eq!(
-            area_of("/blades.bgs.services/api/matchmaking/v1/public/matches/create"),
+            area_of("/api/matchmaking/v1/public/matches/create"),
             arena
         );
         assert_eq!(
-            area_of("/blades.bgs.services/api/matchmaking/v1/public/matches/5f0e/cancel"),
+            area_of("/api/matchmaking/v1/public/matches/5f0e/cancel"),
             arena
         );
-        assert_eq!(area_of("/blades.bgs.services/api/rms/v1/public/"), arena);
-        assert_eq!(area_of("/blades.bgs.services/api/arena/v1/match"), arena);
+        assert_eq!(area_of("/api/rms/v1/public/"), arena);
+        assert_eq!(area_of("/api/arena/v1/match"), arena);
         assert_eq!(area_of("/arena/presence"), arena);
         assert_eq!(area_of(&ch("leaderboards/pvp")), arena);
         assert_eq!(area_of(&ch("avatar")), arena);
@@ -315,7 +315,7 @@ mod tests {
         // The dungeon-update route is registered without its leading slash.
         assert_eq!(
             area_of(
-                "blades.bgs.services/api/game/v1/public/characters/x/quests/y/dungeons/current/update"
+                "api/game/v1/public/characters/x/quests/y/dungeons/current/update"
             ),
             AREA_ANY | AREA_QUESTS
         );

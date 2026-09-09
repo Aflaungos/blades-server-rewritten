@@ -18,8 +18,8 @@ macro_rules! app {
     };
 }
 
-const CALCULATE: &str = "/blades.bgs.services/api/dev/v1/gear-calc/calculate";
-const CATALOGUE: &str = "/blades.bgs.services/api/dev/v1/gear-calc/catalogue";
+const CALCULATE: &str = "/api/dev/v1/gear-calc/calculate";
+const CATALOGUE: &str = "/api/dev/v1/gear-calc/catalogue";
 
 #[actix_web::test]
 async fn both_routes_refuse_a_missing_or_wrong_token() {

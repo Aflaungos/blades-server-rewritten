@@ -194,7 +194,7 @@ fn unavailable() -> BladeApiError {
 }
 
 /// `GET /…/dev/v1/authored-announcements` — the stored schedule.
-#[get("/blades.bgs.services/api/dev/v1/authored-announcements")]
+#[get("/api/dev/v1/authored-announcements")]
 pub async fn list_authored_announcements(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,
@@ -211,7 +211,7 @@ pub async fn list_authored_announcements(
 /// `POST /…/dev/v1/authored-announcements {announcements:[…]}` — replace the
 /// whole schedule. Replace-all rather than upsert so a disabled or deleted
 /// announcement on the website cannot linger here.
-#[post("/blades.bgs.services/api/dev/v1/authored-announcements")]
+#[post("/api/dev/v1/authored-announcements")]
 pub async fn replace_authored_announcements(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,

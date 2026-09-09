@@ -1147,7 +1147,7 @@ const QUERY_TIMEOUT: u64 = 172;
 const STATS_TIMEOUT: Duration = Duration::from_secs(10);
 
 /// `GET /…/dev/v1/arena/fairplay/stats?window=24h|7d|30d|all` (default 7d).
-#[get("/blades.bgs.services/api/dev/v1/arena/fairplay/stats")]
+#[get("/api/dev/v1/arena/fairplay/stats")]
 pub async fn get_fairplay_stats_route(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,

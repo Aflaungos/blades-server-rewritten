@@ -659,7 +659,7 @@ pub struct UserQuery {
 
 /// `GET /dev/v1/supporter-agents/state?userId=` — the live character as the
 /// agents see it. Read-only: nothing is rolled or written.
-#[get("/blades.bgs.services/api/dev/v1/supporter-agents/state")]
+#[get("/api/dev/v1/supporter-agents/state")]
 pub async fn get_state(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,
@@ -932,7 +932,7 @@ where
 }
 
 /// `POST /dev/v1/supporter-agents/quote` — what selling these now would fetch.
-#[post("/blades.bgs.services/api/dev/v1/supporter-agents/quote")]
+#[post("/api/dev/v1/supporter-agents/quote")]
 pub async fn post_quote(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,
@@ -954,7 +954,7 @@ pub async fn post_quote(
 }
 
 /// `POST /dev/v1/supporter-agents/sell` — sell now, at what the merchants pay.
-#[post("/blades.bgs.services/api/dev/v1/supporter-agents/sell")]
+#[post("/api/dev/v1/supporter-agents/sell")]
 pub async fn post_sell(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,
@@ -1050,7 +1050,7 @@ pub(crate) async fn salvage_core(
 }
 
 /// `POST /dev/v1/supporter-agents/salvage`.
-#[post("/blades.bgs.services/api/dev/v1/supporter-agents/salvage")]
+#[post("/api/dev/v1/supporter-agents/salvage")]
 pub async fn post_salvage(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,
@@ -1140,7 +1140,7 @@ pub(crate) async fn undo_core(
 }
 
 /// `POST /dev/v1/supporter-agents/undo` — undo the most recent action.
-#[post("/blades.bgs.services/api/dev/v1/supporter-agents/undo")]
+#[post("/api/dev/v1/supporter-agents/undo")]
 pub async fn post_undo(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,
@@ -1358,7 +1358,7 @@ fn queue_pass_on(
 }
 
 /// `POST /dev/v1/supporter-agents/queue` — sell these slowly, each at full price.
-#[post("/blades.bgs.services/api/dev/v1/supporter-agents/queue")]
+#[post("/api/dev/v1/supporter-agents/queue")]
 pub async fn post_queue(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,
@@ -1425,7 +1425,7 @@ pub(crate) async fn cancel_core(
 
 /// `POST /dev/v1/supporter-agents/queue/cancel`. Cancelling only stops future
 /// sales; nothing already sold is touched (undo does that).
-#[post("/blades.bgs.services/api/dev/v1/supporter-agents/queue/cancel")]
+#[post("/api/dev/v1/supporter-agents/queue/cancel")]
 pub async fn post_queue_cancel(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,
@@ -1686,7 +1686,7 @@ fn offers_of(
 /// `GET /dev/v1/supporter-agents/guild-stock?userId=` — what the guildmates'
 /// merchants stock right now. Read-only: a merchant whose window ran out is
 /// shown as restocked-but-unseen, not rolled.
-#[get("/blades.bgs.services/api/dev/v1/supporter-agents/guild-stock")]
+#[get("/api/dev/v1/supporter-agents/guild-stock")]
 pub async fn get_guild_stock(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,
@@ -1837,7 +1837,7 @@ pub(crate) async fn scout_one(
 
 /// `POST /dev/v1/supporter-agents/guild/scout` — send the agent through every
 /// guildmate's town so restocked merchants show their new wares.
-#[post("/blades.bgs.services/api/dev/v1/supporter-agents/guild/scout")]
+#[post("/api/dev/v1/supporter-agents/guild/scout")]
 pub async fn post_guild_scout(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,
@@ -2082,7 +2082,7 @@ pub(crate) async fn buy_core(
 }
 
 /// `POST /dev/v1/supporter-agents/guild/buy` — buy from a guildmate's merchant.
-#[post("/blades.bgs.services/api/dev/v1/supporter-agents/guild/buy")]
+#[post("/api/dev/v1/supporter-agents/guild/buy")]
 pub async fn post_guild_buy(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,

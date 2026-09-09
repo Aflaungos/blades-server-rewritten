@@ -346,7 +346,7 @@ fn crafts_for_client(
 
 /// `GET /crafts` — returns the character's active craft jobs.
 /// The repair gate reads this list; an empty list unblocks repair.
-#[get("/blades.bgs.services/api/game/v1/public/characters/{character_id}/crafts")]
+#[get("api/game/v1/public/characters/{character_id}/crafts")]
 pub async fn get_crafts(
     session: SessionLookedUpMaybe,
     app_state: web::Data<Arc<ServerGlobal>>,
@@ -414,7 +414,7 @@ struct CreateCraftResponse {
 ///
 /// Every plain craft and temper is charged its retail inputs when it starts (see the
 /// module docs); an unaffordable one is refused with the economy 400.
-#[post("/blades.bgs.services/api/game/v1/public/characters/{character_id}/crafts")]
+#[post("/api/game/v1/public/characters/{character_id}/crafts")]
 pub async fn create_craft(
     session: SessionLookedUpMaybe,
     app_state: web::Data<Arc<ServerGlobal>>,
@@ -848,7 +848,7 @@ fn craft_town_xp(job: &CraftJob, reward: &RewardGrant) -> u64 {
 /// cannot afford it gets an error and keeps the job; the alternative (collect early
 /// for free) is what this endpoint used to do.
 #[post(
-    "/blades.bgs.services/api/game/v1/public/characters/{character_id}/crafts/{craft_id}/finish"
+    "/api/game/v1/public/characters/{character_id}/crafts/{craft_id}/finish"
 )]
 pub async fn finish_craft(
     session: SessionLookedUpMaybe,

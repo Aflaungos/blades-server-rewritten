@@ -146,7 +146,7 @@ pub fn choice_response(choice: Option<bool>) -> HideGuffawResponse {
 }
 
 /// `GET /…/dev/v1/arena/hide-guffaw?userId=` — this account's setting.
-#[get("/blades.bgs.services/api/dev/v1/arena/hide-guffaw")]
+#[get("/api/dev/v1/arena/hide-guffaw")]
 pub async fn get_hide_guffaw_route(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,
@@ -195,7 +195,7 @@ impl SetHideGuffawRequest {
 
 /// `POST /…/dev/v1/arena/hide-guffaw {userId, guffawOn | hideGuffaw}` — scoped to
 /// `userId`.
-#[post("/blades.bgs.services/api/dev/v1/arena/hide-guffaw")]
+#[post("/api/dev/v1/arena/hide-guffaw")]
 pub async fn set_hide_guffaw_route(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,

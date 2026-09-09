@@ -451,7 +451,7 @@ fn cache() -> &'static Mutex<Option<(Instant, Value)>> {
 
 /// `GET /api/dev/v1/player-analysis/accounts` — the facts for the supporters'
 /// player-analysis dashboard. Dev-token gated; cached for an hour.
-#[get("/blades.bgs.services/api/dev/v1/player-analysis/accounts")]
+#[get("/api/dev/v1/player-analysis/accounts")]
 pub async fn get_player_analysis_accounts(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,

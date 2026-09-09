@@ -205,7 +205,7 @@ struct BnetLoginRequest {
     platform: Option<String>,
 }
 
-#[post("/blades.bgs.services/api/authentication/v1/public/auth/bnet/login")]
+#[post("/api/authentication/v1/public/auth/bnet/login")]
 async fn bnet_log_in(
     req: HttpRequest,
     current_session: SessionLookedUpMaybe,
@@ -1090,7 +1090,7 @@ async fn bind_linked_devices(
         .await
 }
 
-#[post("/blades.bgs.services/api/authentication/v1/public/auth/bnet/link")]
+#[post("/api/authentication/v1/public/auth/bnet/link")]
 async fn bnet_link(
     current_session: SessionLookedUpMaybe,
     app_state: web::Data<Arc<ServerGlobal>>,
@@ -1564,7 +1564,7 @@ const LINK_FROM_LOCK_CHILD: u64 = 115;
 /// recoverable, and a character here cannot be re-captured). If they kept the
 /// linked account's character, nothing moves, which is what this endpoint did
 /// for every answer before #185.
-#[post("/blades.bgs.services/api/authentication/v1/public/auth/bnet/link/force")]
+#[post("/api/authentication/v1/public/auth/bnet/link/force")]
 async fn bnet_link_force(
     req: HttpRequest,
     current_session: SessionLookedUpMaybe,
@@ -1692,7 +1692,7 @@ fn refreshed_session(
 /// through the one-device claim like every other minting path, sparing the
 /// caller's own session; in practice there is nothing else to evict, since a
 /// device displaced by another login has no live token to refresh with.
-#[post("/blades.bgs.services/api/authentication/v1/public/auth/refresh")]
+#[post("/api/authentication/v1/public/auth/refresh")]
 async fn refresh_token(
     app_state: web::Data<Arc<ServerGlobal>>,
     current_session: SessionLookedUpMaybe,
@@ -1725,7 +1725,7 @@ async fn refresh_token(
     }))
 }
 
-#[post("/blades.bgs.services/api/authentication/v1/public/auth/anon")]
+#[post("/api/authentication/v1/public/auth/anon")]
 async fn anon_log_in(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,
@@ -1768,7 +1768,7 @@ fn gc_as_anon(info: GcLoginInfo) -> AnonLoginInfo {
     }
 }
 
-#[post("/blades.bgs.services/api/authentication/v1/public/auth/gc")]
+#[post("/api/authentication/v1/public/auth/gc")]
 async fn gc_log_in(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,
@@ -4672,10 +4672,10 @@ mod device_identity_tests {
     };
     use std::net::SocketAddr;
 
-    const ANON: &str = "/blades.bgs.services/api/authentication/v1/public/auth/anon";
-    const GC: &str = "/blades.bgs.services/api/authentication/v1/public/auth/gc";
-    const LOGIN: &str = "/blades.bgs.services/api/authentication/v1/public/auth/bnet/login";
-    const FORCE: &str = "/blades.bgs.services/api/authentication/v1/public/auth/bnet/link/force";
+    const ANON: &str = "/api/authentication/v1/public/auth/anon";
+    const GC: &str = "/api/authentication/v1/public/auth/gc";
+    const LOGIN: &str = "/api/authentication/v1/public/auth/bnet/login";
+    const FORCE: &str = "/api/authentication/v1/public/auth/bnet/link/force";
 
     /// Where our proxy's requests come from: the container bridge gateway.
     const PROXY: &str = "172.26.0.1:41000";

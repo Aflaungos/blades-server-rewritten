@@ -701,7 +701,7 @@ pub fn builds_for(
 /// from [`ServerGlobal`] can be served — and tested — without a database.
 pub struct DevToken(pub Option<String>);
 
-#[get("/blades.bgs.services/api/dev/v1/gear-calc/catalogue")]
+#[get("/api/dev/v1/gear-calc/catalogue")]
 pub async fn gear_calc_catalogue(
     req: HttpRequest,
     token: web::Data<DevToken>,
@@ -712,7 +712,7 @@ pub async fn gear_calc_catalogue(
         .body(catalogue_json()))
 }
 
-#[post("/blades.bgs.services/api/dev/v1/gear-calc/calculate")]
+#[post("/api/dev/v1/gear-calc/calculate")]
 pub async fn gear_calc_calculate(
     req: HttpRequest,
     token: web::Data<DevToken>,
@@ -732,7 +732,7 @@ pub async fn gear_calc_calculate(
 
 /// `GET …/dev/v1/gear-calc/loadouts?userId=` — the live character on that arena
 /// account as calculator builds. `character` is null when the account has none.
-#[get("/blades.bgs.services/api/dev/v1/gear-calc/loadouts")]
+#[get("/api/dev/v1/gear-calc/loadouts")]
 pub async fn gear_calc_loadouts(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,

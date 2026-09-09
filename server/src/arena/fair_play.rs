@@ -371,7 +371,7 @@ pub struct FairPlayQuery {
 
 /// `GET /api/dev/v1/fair-play/matches?from=<unix s>&to=<unix s>` — the facts
 /// for the supporters' fair-play report. Dev-token gated.
-#[get("/blades.bgs.services/api/dev/v1/fair-play/matches")]
+#[get("/api/dev/v1/fair-play/matches")]
 pub async fn get_fair_play_matches(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,

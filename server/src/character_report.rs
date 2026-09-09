@@ -195,7 +195,7 @@ async fn message_text(
     Ok(rows.into_iter().next().and_then(|r| r.text))
 }
 
-#[post("/blades.bgs.services/api/game/v1/public/users/{user_id}/characters/{character_id}/report")]
+#[post("/api/game/v1/public/users/{user_id}/characters/{character_id}/report")]
 pub async fn report_character(
     session: SessionLookedUpMaybe,
     app_state: web::Data<Arc<ServerGlobal>>,
@@ -354,7 +354,7 @@ mod http_tests {
 
     fn uri(user: Uuid, character: Uuid) -> String {
         format!(
-            "/blades.bgs.services/api/game/v1/public/users/{user}/characters/{character}/report"
+            "/api/game/v1/public/users/{user}/characters/{character}/report"
         )
     }
 

@@ -1016,7 +1016,7 @@ pub struct EventsResponse {
 }
 
 /// `GET /…/api/dev/v1/happy-hour/events`
-#[get("/blades.bgs.services/api/dev/v1/happy-hour/events")]
+#[get("/api/dev/v1/happy-hour/events")]
 pub async fn happy_hour_events(
     req: HttpRequest,
     app: web::Data<Arc<ServerGlobal>>,
@@ -1058,7 +1058,7 @@ async fn board(
 }
 
 /// `GET /…/api/dev/v1/happy-hour/{eventId}/leaderboard`
-#[get("/blades.bgs.services/api/dev/v1/happy-hour/{event_id}/leaderboard")]
+#[get("/api/dev/v1/happy-hour/{event_id}/leaderboard")]
 pub async fn happy_hour_leaderboard(
     req: HttpRequest,
     app: web::Data<Arc<ServerGlobal>>,
@@ -1109,7 +1109,7 @@ pub struct ChoicesResponse {
 }
 
 /// `GET /…/api/dev/v1/happy-hour/choices?userId=`
-#[get("/blades.bgs.services/api/dev/v1/happy-hour/choices")]
+#[get("/api/dev/v1/happy-hour/choices")]
 pub async fn happy_hour_choices(
     req: HttpRequest,
     app: web::Data<Arc<ServerGlobal>>,
@@ -1140,7 +1140,7 @@ pub struct ChooseResponse {
 }
 
 /// `POST /…/api/dev/v1/happy-hour/choices`
-#[post("/blades.bgs.services/api/dev/v1/happy-hour/choices")]
+#[post("/api/dev/v1/happy-hour/choices")]
 pub async fn happy_hour_choose(
     req: HttpRequest,
     app: web::Data<Arc<ServerGlobal>>,
@@ -1180,7 +1180,7 @@ pub struct PendingResultsResponse {
 }
 
 /// `GET /…/api/dev/v1/happy-hour/results/pending`
-#[get("/blades.bgs.services/api/dev/v1/happy-hour/results/pending")]
+#[get("/api/dev/v1/happy-hour/results/pending")]
 pub async fn happy_hour_pending_results(
     req: HttpRequest,
     app: web::Data<Arc<ServerGlobal>>,
@@ -1207,7 +1207,7 @@ pub struct PostedResponse {
 }
 
 /// `POST /…/api/dev/v1/happy-hour/results/{eventId}/posted`
-#[post("/blades.bgs.services/api/dev/v1/happy-hour/results/{event_id}/posted")]
+#[post("/api/dev/v1/happy-hour/results/{event_id}/posted")]
 pub async fn happy_hour_results_posted(
     req: HttpRequest,
     app: web::Data<Arc<ServerGlobal>>,

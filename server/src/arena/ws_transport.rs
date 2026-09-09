@@ -353,10 +353,10 @@ fn hex_decode_utf8(s: &str) -> Option<String> {
     String::from_utf8(bytes?).ok()
 }
 
-/// `wss://<host>/blades.bgs.services/api/arena/v1/match` — the browser's arena
+/// `wss://<host>/api/arena/v1/match` — the browser's arena
 /// connection. Same prefix as the matchmaking socket, so the edge that already proxies
 /// that WebSocket proxies this one.
-#[get("/blades.bgs.services/api/arena/v1/match")]
+#[get("/api/arena/v1/match")]
 pub async fn arena_match_ws(
     req: HttpRequest,
     stream: web::Payload,

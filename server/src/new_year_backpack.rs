@@ -93,8 +93,8 @@ fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> {
 /// character versions) and can write what it read back through an import, so
 /// it must see the stored level, never the shown one.
 fn is_game_route(path: &str) -> bool {
-    path.starts_with("/blades.bgs.services/api/")
-        && !path.starts_with("/blades.bgs.services/api/dev/")
+    path.starts_with("/api/")
+        && !path.starts_with("/api/dev/")
 }
 
 fn is_json(res: &ServiceResponse<BoxBody>) -> bool {
@@ -236,7 +236,7 @@ mod tests {
 
     #[actix_web::test]
     async fn the_middleware_rewrites_game_json_only_in_the_window() {
-        let game = "/blades.bgs.services/api/game/v1/public/characters";
+        let game = "/api/game/v1/public/characters";
         let json = "application/json";
         assert_eq!(
             call(game, IN, json).await.0,
@@ -254,7 +254,7 @@ mod tests {
         );
         assert_eq!(
             call(
-                "/blades.bgs.services/api/dev/v1/current-character",
+                "/api/dev/v1/current-character",
                 IN,
                 json
             )

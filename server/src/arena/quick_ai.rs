@@ -136,7 +136,7 @@ fn response(enabled: bool) -> QuickAiResponse {
 }
 
 /// `GET /…/dev/v1/arena/quick-ai?userId=` — this account's setting.
-#[get("/blades.bgs.services/api/dev/v1/arena/quick-ai")]
+#[get("/api/dev/v1/arena/quick-ai")]
 pub async fn get_quick_ai_route(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,
@@ -168,7 +168,7 @@ pub struct SetQuickAiRequest {
 }
 
 /// `POST /…/dev/v1/arena/quick-ai {userId, quickAi}` — scoped to `userId`.
-#[post("/blades.bgs.services/api/dev/v1/arena/quick-ai")]
+#[post("/api/dev/v1/arena/quick-ai")]
 pub async fn set_quick_ai_route(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,

@@ -305,7 +305,7 @@ async fn read_response(
 }
 
 /// `GET /…/dev/v1/arena/fairplay` — the switch.
-#[get("/blades.bgs.services/api/dev/v1/arena/fairplay")]
+#[get("/api/dev/v1/arena/fairplay")]
 pub async fn get_fairplay_route(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,
@@ -347,7 +347,7 @@ const UPDATED_BY_MAX: usize = 100;
 
 /// `POST /…/dev/v1/arena/fairplay {enabled?, aiEnabled?, updatedBy?}` — flip
 /// either switch or both (at least one).
-#[post("/blades.bgs.services/api/dev/v1/arena/fairplay")]
+#[post("/api/dev/v1/arena/fairplay")]
 pub async fn set_fairplay_route(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,

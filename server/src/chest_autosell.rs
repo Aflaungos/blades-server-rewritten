@@ -128,7 +128,7 @@ pub struct ChestAutosellResponse {
 }
 
 /// `GET /…/dev/v1/chest-autosell?userId=` — this account's setting.
-#[get("/blades.bgs.services/api/dev/v1/chest-autosell")]
+#[get("/api/dev/v1/chest-autosell")]
 pub async fn get_chest_autosell_route(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,
@@ -160,7 +160,7 @@ pub struct SetChestAutosellRequest {
 }
 
 /// `POST /…/dev/v1/chest-autosell {userId, chestAutosell}` — scoped to `userId`.
-#[post("/blades.bgs.services/api/dev/v1/chest-autosell")]
+#[post("/api/dev/v1/chest-autosell")]
 pub async fn set_chest_autosell_route(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,

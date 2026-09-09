@@ -92,7 +92,7 @@ pub(crate) async fn lookup_names(
     .await
 }
 
-#[post("/blades.bgs.services/api/dev/v1/character-names/lookup")]
+#[post("/api/dev/v1/character-names/lookup")]
 pub async fn lookup_character_names(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,

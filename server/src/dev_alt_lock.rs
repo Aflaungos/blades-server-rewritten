@@ -428,7 +428,7 @@ pub struct UnlockAltResponse {
 }
 
 /// `POST /…/dev/v1/characters/lock-alt` — pin an alt to a device.
-#[post("/blades.bgs.services/api/dev/v1/characters/lock-alt")]
+#[post("/api/dev/v1/characters/lock-alt")]
 pub async fn lock_alt(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,
@@ -450,7 +450,7 @@ pub async fn lock_alt(
 
 /// `POST /…/dev/v1/characters/unlock-alt` — give the device back to the parent,
 /// keeping what the alt did there.
-#[post("/blades.bgs.services/api/dev/v1/characters/unlock-alt")]
+#[post("/api/dev/v1/characters/unlock-alt")]
 pub async fn unlock_alt(
     req: HttpRequest,
     app_state: web::Data<Arc<ServerGlobal>>,

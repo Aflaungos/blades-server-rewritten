@@ -1,17 +1,17 @@
-//! A neutral path for the game API: `/nb/...` answers exactly as `/blades.bgs.services/...`.
+//! A neutral path for the game API: `/nb/...` answers exactly as `/...`.
 //!
 //! Every game route is registered under a first path segment that is the retail
-//! hostname (`/blades.bgs.services/api/...`): the mitm addon and the
+//! hostname (`/api/...`): the mitm addon and the
 //! edge both prepend it, because that is the host the retail client asked for.
 //! Retail APKs keep reaching us that way and nothing about it changes here.
 //!
 //! client6's "original" build (no retail IP) talks to an arena server directly
 //! in local and relay setups, so today it has to spell the retail hostname into
-//! its own base URL (`<origin>/blades.bgs.services`). This lets it say
+//! its own base URL (`<origin>`). This lets it say
 //! `<origin>/nb` instead.
 //!
 //! It is a rewrite in front of the router, not a second set of routes: a request
-//! for `/nb/<rest>` has its URI replaced by `/blades.bgs.services/<rest>` before
+//! for `/nb/<rest>` has its URI replaced by `/<rest>` before
 //! anything else sees it, so it reaches the same handler, with the same path
 //! parameters, query string, middleware and response headers. One registration
 //! per handler stays the rule (`route_registration` still guards it), and a new
@@ -19,7 +19,7 @@
 //!
 //! Only a LEADING `/nb` segment is rewritten. The edge prepends the retail
 //! prefix to every path it forwards, so `/nb/api/dev/...` sent to the public
-//! edge arrives as `/blades.bgs.services/nb/api/dev/...`, which is not rewritten
+//! edge arrives as `/nb/api/dev/...`, which is not rewritten
 //! and 404s; the edge's `/api/dev` and `/arena/debug` blocks are not bypassed.
 //! No registered route starts with `/nb`, so nothing is shadowed.
 
@@ -29,9 +29,9 @@ use actix_web::http::Uri;
 /// The neutral first segment.
 pub const NEUTRAL_PREFIX: &str = "/nb";
 /// The retail first segment every game route is registered under.
-pub const RETAIL_PREFIX: &str = "/blades.bgs.services";
+pub const RETAIL_PREFIX: &str = "";
 
-/// `/nb/<rest>[?q]` -> `/blades.bgs.services/<rest>[?q]`; `None` for anything else.
+/// `/nb/<rest>[?q]` -> `/<rest>[?q]`; `None` for anything else.
 ///
 /// The segment must end at `/`, `?` or the end of the path, so `/nbx` and
 /// `/nb.example` are left alone.
@@ -79,20 +79,20 @@ mod tests {
     fn rewrites_only_a_whole_leading_segment() {
         assert_eq!(
             to_retail("/nb/api/game/v1/public/sync").as_deref(),
-            Some("/blades.bgs.services/api/game/v1/public/sync")
+            Some("/api/game/v1/public/sync")
         );
         assert_eq!(
             to_retail("/nb/api/x?a=1&b=%2F").as_deref(),
-            Some("/blades.bgs.services/api/x?a=1&b=%2F")
+            Some("/api/x?a=1&b=%2F")
         );
-        assert_eq!(to_retail("/nb").as_deref(), Some("/blades.bgs.services"));
+        assert_eq!(to_retail("/nb").as_deref(), Some(""));
         assert_eq!(
             to_retail("/nb?x=1").as_deref(),
-            Some("/blades.bgs.services?x=1")
+            Some("?x=1")
         );
         for untouched in [
-            "/blades.bgs.services/api/game/v1/public/sync",
-            "/blades.bgs.services/nb/api/dev/v1/guilds",
+            "/api/game/v1/public/sync",
+            "/nb/api/dev/v1/guilds",
             "/nbx/api/game/v1/public/sync",
             "/nb.example/api",
             "/api/game/v1/public/sync",
@@ -153,8 +153,8 @@ mod tests {
 
     /// Echoes what the handler sees, so "same handler, same request" is
     /// observable in the body.
-    const WALLET: &str = "/blades.bgs.services/api/game/v1/public/characters/{character_id}/wallet";
-    const ANON: &str = "/blades.bgs.services/api/authentication/v1/public/auth/anon";
+    const WALLET: &str = "/api/game/v1/public/characters/{character_id}/wallet";
+    const ANON: &str = "/api/authentication/v1/public/auth/anon";
 
     async fn echo_get(req: HttpRequest, id: web::Path<String>) -> HttpResponse {
         HttpResponse::Ok().json(serde_json::json!({
@@ -191,9 +191,9 @@ mod tests {
             test::init_service(
                 App::new()
                     // Inner middleware, standing in for main.rs's wrap_fn that
-                    // decides on `starts_with("/blades.bgs.services/")`.
+                    // decides on `starts_with("/")`.
                     .wrap_fn(|req, srv| {
-                        let retail = req.path().starts_with("/blades.bgs.services/");
+                        let retail = req.path().starts_with("/");
                         let fut = srv.call(req);
                         async move {
                             let mut res = fut.await?;
@@ -279,19 +279,19 @@ mod tests {
         let (s, _, b) = call!(
             &app,
             test::TestRequest::get()
-                .uri("/blades.bgs.services/api/game/v1/public/characters/c1/wallet")
+                .uri("/api/game/v1/public/characters/c1/wallet")
                 .to_request()
         );
         assert_eq!(s, StatusCode::OK);
         assert_eq!(
             body(&b)["path"],
-            "/blades.bgs.services/api/game/v1/public/characters/c1/wallet"
+            "/api/game/v1/public/characters/c1/wallet"
         );
         assert_eq!(body(&b)["character_id"], "c1");
 
         for miss in [
             // What the edge makes of a client's `/nb/...`: not rewritten.
-            "/blades.bgs.services/nb/api/game/v1/public/characters/c1/wallet",
+            "/nb/api/game/v1/public/characters/c1/wallet",
             "/nbx/api/game/v1/public/characters/c1/wallet",
             "/api/game/v1/public/characters/c1/wallet",
         ] {

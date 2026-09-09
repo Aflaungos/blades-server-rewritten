@@ -35,7 +35,7 @@ struct CollectResponse {
 }
 
 #[post(
-    "/blades.bgs.services/api/game/v1/public/characters/{character_id}/chests/{chest_id}/collect"
+    "/api/game/v1/public/characters/{character_id}/chests/{chest_id}/collect"
 )]
 pub async fn collect_chest(
     session: SessionLookedUpMaybe,
@@ -285,7 +285,7 @@ fn resolve_action_from(query_action: &str, body: &[u8]) -> Option<ResolveAction>
 /// `ResolveOverflowFromTreasuryExpansion`); DISCARD drops it. The response type is
 /// the bare `Response`, so only the inventory diff is returned.
 #[post(
-    "/blades.bgs.services/api/game/v1/public/characters/{character_id}/treasuries/current/resolve"
+    "/api/game/v1/public/characters/{character_id}/treasuries/current/resolve"
 )]
 pub async fn resolve_overflow_chest(
     session: SessionLookedUpMaybe,
