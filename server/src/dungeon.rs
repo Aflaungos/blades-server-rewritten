@@ -557,6 +557,14 @@ pub(crate) fn event_dungeon_data_for_run(
     character_level: i64,
 ) -> Result<(Uuid, DungeonGeneratedData), BladeApiError> {
     let dungeon_uuid = resolve_dungeon_settings_id(game_data, quest_id, None)?;
+    let patrol_id: Uuid =
+    "9c18e610-0f8d-46a8-a358-a43f2365b210".parse().unwrap();
+
+    let stationary_id: Uuid =
+    "06c74751-c998-4e41-af34-76d6c02e232f".parse().unwrap();
+
+    let dungeon = game_data.dungeons.get(&dungeon_uuid);
+
     let enemy_level = difficulty_level.max(1);
     // Every stage of a multi-stage event (`_A`, `_B`, `_C`), as retail generated it.
     // Only the named first stage left the rest of the run without experience, drops

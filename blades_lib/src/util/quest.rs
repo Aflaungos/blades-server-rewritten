@@ -285,7 +285,13 @@ pub fn generate_for_event_dungeon_with_loot_shift(
         base: enemy_level,
         scaling,
     };
-    generate_for_ids(event_dungeon_stage_ids(game_data, dungeon_uuid)?, |id| {
+    let stages = event_dungeon_stage_ids(game_data, dungeon_uuid)?;
+
+    for id in &stages {
+        let dungeon = &game_data.dungeons[id];
+    }
+
+    generate_for_ids(stages, |id| {
         crate::util::dungeon::generate_for_dungeon_with_loot_shift(
             game_data, id, run_seed, levels, loot_shift,
         )
