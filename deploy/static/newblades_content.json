@@ -25,8 +25,8 @@
       "enemyDataIds": ["67d9e5a6-191c-4c8f-863e-4c608d7cf3d3"],
       "loc": {
         "EQ18_Title": "Newblades: Clear off the undead",
-        "EQ18_Description": "The Ayleid sorcerer-king has casted dark magic on the land and now the Draugur are wandering again on Cyrodiil. It's time to clear them once and for all again!",
-        "EQ_Objective_Generic_EQ18_01": "Defeat 3 Draugrs"
+        "EQ18_Description": "Newblades: The Ayleid sorcerer-king has casted dark magic on the land and now the Draugur are wandering again on Cyrodiil. It's time to clear them once and for all again!",
+        "EQ_Objective_Generic_EQ18_01": "Newblades: Defeat 3 Draugrs"
       },
       "extraSpawnGroups": {
         "57da57d2-4ca4-43a1-ac87-26801fe602d0": {
