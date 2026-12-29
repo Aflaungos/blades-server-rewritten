@@ -213,7 +213,6 @@ pub(crate) fn fresh_character(
 
     let mut new_data = CompleteCharacterData::default();
     new_data.customization = customization;
-    make_bootstrap_data_loadable(&mut new_data, &new_character.name);
 
     let mut equipped_items = HashMap::new();
     let item1_slot_uuid = Uuid::from_str("417e79de-c810-42f8-8273-f9759df6ae25").unwrap();
@@ -323,12 +322,6 @@ pub(crate) fn fresh_character(
 }
 
 /// Build and persist one fresh character with retail's starter loadout.
-///
-/// Extracted from the POST route so the anonymous-login path can call it too.
-/// Our shipped APK has the FTUE patched out, so it never POSTs here: it asks
-/// for its characters, and if the list comes back empty it sits on the loading
-/// screen forever with every request answered 200. See
-/// [`ensure_starter_character`].
 pub(crate) async fn build_starter_character(
     app_state: &ServerGlobal,
     owner: Uuid,
@@ -540,74 +533,6 @@ pub(crate) async fn record_creation_allowance(
         .execute(conn)
         .await?;
     Ok(inserted > 0)
-}
-
-/// Give a brand-new player a character if they have none.
-///
-/// WHY THIS EXISTS. Our shipped APK has the first-time-user experience patched
-/// out, so it never runs character creation. It logs in anonymously, asks for
-/// its characters, and on an empty list sits on the loading screen forever —
-/// with every single request answered 200, which is what makes it so hard to
-/// report. That is exactly what reports #155/#158 are: 40 login cycles from one
-/// device, each one `auth/anon` 200 → `sync` 200 → `characters` 200 with a
-/// 17-byte empty list, and never a request after it.
-///
-/// This was here before, and commit bb0ecc0 (upstream, 2026-09-04) removed it.
-/// That removal is right for a client that still has its FTUE and wrong for
-/// ours, and it left 118 of 282 accounts on prod with no character at all.
-///
-/// Best-effort on purpose: a failure here must never break the login itself,
-/// so the caller logs and carries on. `Ok(false)` means the player already had
-/// a character and nothing was done.
-pub(crate) async fn ensure_starter_character(
-    app_state: &ServerGlobal,
-    owner: Uuid,
-) -> Result<bool, diesel::result::Error> {
-    let mut conn = match app_state.db_pool.get().await {
-        Ok(c) => c,
-        Err(_) => return Ok(false),
-    };
-    let existing: Option<CharacterDbEntryCharacterAndData> = {
-        use crate::schema::characters::dsl::*;
-        characters
-            .filter(user_id.eq(owner))
-            .select(CharacterDbEntryCharacterAndData::as_select())
-            .load(&mut conn)
-            .await?
-            .into_iter()
-            .next()
-    };
-    if let Some(mut existing) = existing {
-        // Characters that predate the creation allowance (#193) are stranded as a
-        // male Argonian they cannot afford to change. Pay it once, here, on the
-        // login they were already making. Separate from the bootstrap repair
-        // below because a character can need either, both, or neither.
-        let backfilled = backfill_creation_allowance(app_state, &mut conn, &existing).await;
-
-        if !make_bootstrap_data_loadable(&mut existing.data.0, &existing.character.0.name) {
-            return Ok(backfilled);
-        }
-        use crate::schema::characters::dsl::*;
-        diesel::update(characters.filter(id.eq(existing.id)))
-            .set(data.eq(existing.data))
-            .execute(&mut conn)
-            .await?;
-        log::info!(
-            "repaired unloadable bootstrap data for starter character {}",
-            existing.id
-        );
-        return Ok(true);
-    }
-    drop(conn);
-
-    build_starter_character(
-        app_state,
-        owner,
-        STARTER_NAME.to_string(),
-        serde_json::Value::Object(serde_json::Map::new()),
-    )
-    .await?;
-    Ok(true)
 }
 
 /// The name a server-provisioned starter character is given. Players rename in
